@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farsi's Auto-Tune</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="top-bar">
+      <div class="brand">
+        <span class="pulse-dot" id="statusDot"></span>
+        <h1>Farsi's Auto-Tune</h1>
+      </div>
+
+      <button id="btnBypass" class="btn btn-bypass active">
+        <span class="led"></span>
+        <span id="bypassLabel">Autotune On</span>
+      </button>
+    </header>
+
+    <section class="transport-deck card">
+      <div class="transport-row">
+        <div class="transport-group">
+          <button id="btnRecord" class="btn btn-record">
+            <span class="rec-dot"></span>
+            <span id="recordLabel">Record</span>
+          </button>
+          <button id="btnPlay" class="btn btn-primary" disabled>
+            <span id="playIcon">&#9654;</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnStop" class="btn btn-subtle" disabled>&#9632;</button>
+          <button id="btnLoop" class="btn btn-toggle active">&#10227; Loop</button>
+        </div>
+
+        <div class="transport-group">
+          <label class="btn btn-subtle">
+            Upload Audio
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+          </label>
+          <button id="btnExportWav" class="btn btn-success" disabled>Export WAV</button>
+        </div>
+      </div>
+
+      <div class="waveform-row">
+        <canvas id="waveformCanvas" height="60"></canvas>
+      </div>
+    </section>
+
+    <section class="visualizer-grid">
+      <div class="card pitch-roll-card">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>Pitch Tracker</h2>
+          </div>
+          <div class="legend">
+            <span class="leg-item"><i class="dot dot-raw"></i> Input</span>
+            <span class="leg-item"><i class="dot dot-tuned"></i> Output</span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="pitchCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card tuner-card">
+        <div class="card-header">
+          <h2>Pitch Monitor</h2>
+        </div>
+
+        <div class="note-display note-display-hero">
+          <div class="note-box">
+            <span class="note-caption">Input</span>
+            <span class="note-big raw-color" id="inputNoteReadout">--</span>
+          </div>
+          <div class="note-arrow">&#8594;</div>
+          <div class="note-box">
+            <span class="note-caption">Output</span>
+            <span class="note-big tuned-color" id="targetNoteReadout">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card scale-deck">
+      <div class="scale-controls-row">
+        <div class="field-group">
+          <label for="keySelect">Key</label>
+          <select id="keySelect"></select>
+        </div>
+        <div class="field-group field-scale">
+          <label for="scaleSelect">Scale</label>
+          <select id="scaleSelect"></select>
+        </div>
+        <div class="scale-quick-btns">
+          <button id="btnAutoKey" class="btn-mini btn-autokey active">Auto Key: ON</button>
+          <button id="btnScaleAll" class="btn-mini">All</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="rack-single">
+      <section class="card module-card">
+        <div class="module-head">
+          <h3><span class="mod-dot cyan"></span> Autotune</h3>
+        </div>
+        <div class="controls-list controls-row-2">
+          <div class="param-row">
+            <div class="param-label"><span>Retune Speed</span><span class="val mono" id="val_retuneSpeed">30 ms</span></div>
+            <input type="range" data-param="retuneSpeed" min="0" max="250" step="1" value="30" />
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Correction Amount</span><span class="val mono" id="val_correctionAmount">90%</span></div>
+            <input type="range" data-param="correctionAmount" min="0" max="100" step="1" value="90" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
