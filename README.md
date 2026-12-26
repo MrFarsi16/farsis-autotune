@@ -4,7 +4,7 @@ A local, browser-based automatic pitch-correction studio built with Python signa
 
 ## Why I Built This
 
-I made this project out of curiosity about how **auto-pitch** actually works (to be specific, *"Auto-Tune"* is a brand name—the technology itself is automatic pitch correction) and my passion for music, especially **rap music**, where it is used constantly as both a vocal polish and a creative instrument. To understand what really happens to a voice under the hood instead of treating plugins like a black box, I decided to build it myself. I used AI assistance mostly for the **HTML web page, CSS, and JavaScript frontend (`web/`)**, while the **Python files (`autotune_engine.py`, `scales.py`, `server.py`)** were made by me.
+I made this project out of curiosity about how **auto-pitch** actually works (to be specific, *"Auto-Tune"* is a brand name—the technology itself is automatic pitch correction) and my passion for music, especially **rap music**, where it is used constantly as both a vocal polish and a creative instrument. To understand what really happens to a voice under the hood instead of treating plugins like a black box, I decided to build it myself. The **HTML web page, CSS, and JavaScript frontend (`web/`)** were completely made by AI, and I also got help from AI on the **Python files (`autotune_engine.py`, `scales.py`, `server.py`)**.
 
 ## How It Works
 
